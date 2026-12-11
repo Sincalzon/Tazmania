@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tazmania</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FAF3E8;
+            color: #3E2723;
+        }
+
+        /* BARRA SUPERIOR */
+
+        .barra {
+            background-color: #D7CCC0;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13px;
+            color: #3E2723;
+        }
+
+        /* MENU PRINCIPAL */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: #FFFDF8;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: bold;
+            color: #3E2723;
+        }
+
+        .logo span {
+            color: #A67B5B;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #6F4E37;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #A67B5B;
+        }
+
+        /* PORTADA */
+
+        .portada {
+            margin: 20px 5%;
+            min-height: 400px;
+            background-color: #3E2723;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 45px;
+            gap: 25px;
+        }
+
+        .contenido {
+            max-width: 500px;
+        }
+
+        .contenido h1 {
+            color: #E6CDB5;
+            font-size: clamp(32px, 4vw, 52px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .contenido h2 {
+            color: #D7B899;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .contenido p {
+            color: #FAF3E8;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .boton {
+            display: inline-block;
+            background-color: #A67B5B;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background-color: #6F4E37;
+            transform: translateY(-3px);
+        }
+
+        .foto-portada {
+            width: 42%;
+            max-width: 400px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* FRANJA DECORATIVA */
+
+        .cuadros {
+            margin: 45px 5%;
+            height: 35px;
+            background-color: #D7CCC0;
+            background-image:
+                linear-gradient(45deg, #6F4E37 25%, transparent 25%),
+                linear-gradient(-45deg, #6F4E37 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #6F4E37 75%),
+                linear-gradient(-45deg, transparent 75%, #6F4E37 75%);
+            background-size: 22px 22px;
+            background-position: 0 0, 0 11px,
+                                 11px -11px, -11px 0;
+        }
+
+        /* SERVICIOS */
+
+        .servicios {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 45px 5%;
+        }
+
+        .servicio {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icono {
+            font-size: 30px;
+            border: 3px solid #A67B5B;
+            border-radius: 50%;
+            padding: 12px;
+            color: #6F4E37;
+        }
+
+        .servicio h3 {
+            font-size: 12px;
+            margin-bottom: 7px;
+            color: #3E2723;
+        }
+
+        .servicio p {
+            font-size: 12px;
+            color: #8D8177;
+        }
+
+        /* TITULO DE PRODUCTOS */
+
+        .titulo-seccion {
+            text-align: center;
+            margin: 80px 15px 12px;
+            font-size: 35px;
+            color: #3E2723;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #A67B5B;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        /* TARJETAS DE PRODUCTOS */
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 0 5% 80px;
+        }
+
+        .tarjeta {
+            text-align: center;
+            padding: 20px;
+            border: 7px solid #D7CCC0;
+            background-color: #FAF3E8;
+            transition: 0.3s;
+        }
+
+        .tarjeta:nth-child(2) {
+            background-color: #F0E4D5;
+        }
+
+        .tarjeta:nth-child(3) {
+            background-color: #E8D8C6;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-7px);
+        }
+
+        .tarjeta img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .tarjeta h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #3E2723;
+        }
+
+        .tarjeta p {
+            color: #7D7166;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .tarjeta a {
+            display: inline-block;
+            padding: 12px 22px;
+            background-color: #6F4E37;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+/* VENTANAS PRINCIPALES */
+
+.ventanas {
+    width: 65%;
+    margin: 35px auto 80px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+}
+
+.ventana {
+    background-color: #FFF8F0;
+    border: 2px solid #D8B99A;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(78, 52, 46, 0.15);
+    transition: 0.3s;
+}
+
+.ventana:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 28px rgba(78, 52, 46, 0.25);
+}
+
+.ventana img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+.ventana-contenido {
+    padding: 30px 25px;
+}
+
+.ventana h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    color: #4E342E;
+    margin-bottom: 15px;
+}
+
+.ventana p {
+    color: #8B7768;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.ventana a {
+    display: inline-block;
+    background-color: #5D4037;
+    color: #FFF8F0;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.ventana a:hover {
+    background-color: #A67C52;
+}
+
+@media (max-width: 700px) {
+    .ventanas {
+        grid-template-columns: 1fr;
+        width: 92%;
+    }
+
+    .ventana img {
+        height: 260px;
+    }
+}
+        .tarjeta a:hover {
+            background-color: #A67B5B;
+        }
+
+        /* SECCION SOBRE NOSOTROS */
+
+        .experiencia {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin: 0 5% 70px;
+            background-color: #E8D8C6;
+        }
+
+        .texto-experiencia {
+            padding: 45px;
+            align-self: center;
+        }
+
+        .texto-experiencia h2 {
+            font-size: 36px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #3E2723;
+        }
+
+        .texto-experiencia span {
+            color: #A67B5B;
+        }
+
+        .texto-experiencia p {
+            color: #6F6257;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .experiencia img {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            object-fit: cover;
+        }
+
+        /* PIE DE PAGINA */
+
+        footer {
+            background-color: #3E2723;
+            color: #FAF3E8;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer h2 {
+            color: #D7B899;
+            margin-bottom: 12px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        /* DISEÑO PARA CELULARES */
+
+        @media (max-width: 800px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .portada {
+                flex-direction: column;
+                padding: 30px 20px;
+                text-align: center;
+            }
+
+            .foto-portada {
+                width: 100%;
+            }
+
+            .servicios {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .productos {
+                grid-template-columns: 1fr;
+            }
+
+            .experiencia {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .barra {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .servicios {
+                grid-template-columns: 1fr;
+            }
+
+            .texto-experiencia {
+                padding: 25px;
+            }
+
+            .titulo-seccion {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+
+    <div class="barra">
+        <span>Teléfono: +52 123 4567</span>
+        <span>Correo: cafetazmania@gmail.com</span>
+        <span> Instagram | Facebook | TikTok</span>
+    </div>
+
+    <!-- MENU -->
+
+    <header>
+        <div class="logo">☕ T<span>AZMANIA</span></div>
+
+        <nav>
+                   </nav>
+    </header>
+
+    <main>
+
+        <!-- PORTADA PRINCIPAL -->
+
+        <section class="portada" id="inicio">
+
+            <div class="contenido">
+                <h1>EL ARTE DE UN BUEN CAFÉ.</h1>
+
+                <h2>Tazas, granos, tes, bolsitas y cafeteras</h2>
+
+                <p>
+                    Descubre el placer de disfrutar un buen café.
+                    Encuentra tus granos favoritos, tazas únicas
+                    y cafeteras para crear momentos especiales
+                    en cada sorbo.
+                           </div>
+
+            <img src="C:\Users\Yasir Gallegos\Downloads\Tazmania.png" alt="Cafe"="500" height="440">
+        </section>
+
+        <!-- FRANJA DECORATIVA -->
+
+        <div class="cuadros"></div>
+
+        <!-- SERVICIOS -->
+
+        <section class="servicios">
+
+            <div class="servicio">
+                <div class="icono">☕</div>
+                <div>
+                    <h3>CAFÉ DE CALIDAD</h3>
+                    <p>Granos seleccionados</p>
+                </div>
+            </div>
+
+            <div class="servicio">
+                <div class="icono">♡</div>
+                <div>
+                    <h3>DISEÑOS ÚNICOS</h3>
+                    <p>Tazas para cada gusto</p>
+                </div>
+            </div>
+
+            <div class="servicio">
+                <div class="icono">♨</div>
+                <div>
+                    <h3>FÁCIL PREPARACIÓN</h3>
+                    <p>Cafeteras para tu hogar</p>
+                </div>
+            </div>
+
+            <div class="servicio">
+                <div class="icono">✉</div>
+                <div>
+                    <h3>ATENCIÓN AL CLIENTE</h3>
+                    <p>Estamos para ayudarte</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PRODUCTOS -->
+
+        <h2 class="titulo-seccion" id="productos">
+            NUESTROS PRODUCTOS PARA TI
+        </h2>
+
+        <p class="subtitulo">
+            Tazas, granos,tes, bolsitas y cafeteras
+        </p>
+
+        <section class="productos">
+
+            <article class="tarjeta">
+                <img
+                    src="C:\Users\Yasir Gallegos\Downloads\Taza.JPG"
+                    alt="Tazas de café"
+                >
+
+                <h2>TAZAS</h2>
+
+                <p>
+                    Diseños especiales para disfrutar
+                    tu bebida favorita con estilo.
+                </p>
+
+                <a href="C:\Users\Yasir Gallegos\Documents\Tazas.HTML">Descubrir</a>
+            </article>
+
+            <article class="tarjeta">
+                <img
+                    src="C:\Users\Yasir Gallegos\Downloads\Sacos de café en el jardín、】【.png"
+                    alt="Granos de café"
+                >
+
+                <h2>GRANOS DE CAFE</h2>
+
+                <p>
+                    Aromas intensos y sabores únicos
+                    para preparar el café perfecto.
+                </p>
+
+                <a href="C:\Users\Yasir Gallegos\Documents\Granos.HTML">Descubrir</a>
+            </article>
+
+            <article class="tarjeta">
+                <img
+                    src="C:\Users\Yasir Gallegos\Downloads\Máquina espresso Tazmania con cappuccino.png"
+                    alt="Cafetera preparando café"
+                >
+
+                <h2>CAFETERAS</h2>
+
+                <p>
+                    Encuentra tu cafetera ideal y
+                    disfruta café recién hecho en casa.
+                </p>
+
+                <a href="C:\Users\Yasir Gallegos\Documents\Cafetersas.HTML">Descubrir</a>
+            </article>
+
+        </section>
+
+<div class="ventanas">
+
+    <!-- VENTANA DE BOLSAS -->
+
+     <article class="tarjeta">
+                <img
+                    src="https://i.pinimg.com/1200x/8d/af/11/8daf11996424bcb6e114cd949b495958.jpg"
+                    alt="Tazas de café"
+                >
+
+                <h2>Bolsas</h2>
+
+                <p>
+                   Tu bolsa, tu poder. Lleva el mundo contigo.
+                </p>
+
+                <a href="C:\Users\Yasir Gallegos\Documents\Bolsas.HTML">Descubrir</a>
+            </article>
+
+
+
+    <!-- VENTANA DE TÉS -->
+
+     <article class="tarjeta">
+                <img
+                    src="https://i.pinimg.com/736x/59/34/4c/59344c5d991aef271229a87bfbd68758.jpg"
+                    alt="Tazas de café"
+                >
+
+                <h2>Tes</h2>
+
+                <p>
+                    Empieza tu mañana con una chispa limpia de energía; te va a encantar cómo te sienta.
+                </p>
+
+                <a href="C:\Users\Yasir Gallegos\Documents\Tes_Tazmania.html">Descubrir</a>
+            </article>
+
+
+        <!-- SOBRE NOSOTROS -->
+
+                        <p>
+                 
+                </a>
+
+            </div>
+
+            
+        </section>
+
+    </main>
+
+    <!-- PIE DE PAGINA -->
+
+    <footer id="contacto">
+        <h2>☕ TAZMANIA</h2>
+        <p>Tazas, granos y cafeteras</p>
+        <p>El sabor de tus mejores momentos.</p>
+        <br>
+        <p>© 2026 BREW | Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html>

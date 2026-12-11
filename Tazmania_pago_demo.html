@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pago | Tazmania</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 25px;
+        font-family: Arial, sans-serif;
+        background: #F8F3EC;
+        color: #4E342E;
+    }
+
+    header {
+        background: #D8C2AD;
+        padding: 20px;
+        text-align: center;
+        border-radius: 12px;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 28px;
+    }
+
+    .contenedor {
+        max-width: 750px;
+        margin: 30px auto;
+        background: #FFFDF9;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px #d6c9bc;
+    }
+
+    h2 {
+        color: #563B2B;
+        border-bottom: 1px solid #E4C8AB;
+        padding-bottom: 10px;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 12px;
+        margin-top: 7px;
+        border: 1px solid #D8C2AD;
+        border-radius: 7px;
+        font-size: 14px;
+        background: white;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    .resumen {
+        background: #F8F3EC;
+        padding: 18px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+    .total {
+        font-size: 23px;
+        font-weight: bold;
+        color: #704B35;
+        text-align: right;
+    }
+
+    .boton {
+        width: 100%;
+        padding: 15px;
+        margin-top: 25px;
+        border: none;
+        border-radius: 8px;
+        background: #5D4037;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .boton:hover {
+        background: #A67C52;
+    }
+
+    .aviso {
+        font-size: 12px;
+        color: #806B5B;
+        margin-top: 15px;
+        text-align: center;
+    }
+
+    #mensaje {
+        display: none;
+        padding: 15px;
+        margin-top: 20px;
+        background: #E8F1E5;
+        color: #365B36;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    @media(max-width: 600px) {
+        body {
+            padding: 12px;
+        }
+
+        .contenedor {
+            padding: 20px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>☕ TAZMANIA</h1>
+    <p>Finaliza tu compra</p>
+</header>
+
+<div class="contenedor">
+
+    <h2>🛒 Resumen de compra</h2>
+
+    <div class="resumen">
+        <p>Subtotal: <strong id="subtotal">$0.00</strong></p>
+        <p>Envío: <strong>$0.00</strong></p>
+        <p class="total">
+            Total: <span id="total">$0.00</span> MXN
+        </p>
+    </div>
+
+    <form id="formularioPago">
+
+        <h2>👤 Datos del cliente</h2>
+
+        <label>Nombre completo:</label>
+        <input type="text" placeholder="Escribe tu nombre" required>
+
+        <label>Correo electrónico:</label>
+        <input type="email" placeholder="Correo.com" required>
+
+        <label>Teléfono:</label>
+        <input type="tel" placeholder="Número de contacto" required>
+
+        <label>Dirección de entrega:</label>
+        <textarea rows="3" placeholder="Calle, número, colonia y ciudad" required></textarea>
+
+        <h2>💳 Método de pago</h2>
+
+        <label>Selecciona tu método de pago:</label>
+        <select id="metodo" required>
+            <option value="">Selecciona una opción</option>
+            <option value="Tarjeta (demostración)">Tarjeta (demostración)</option>
+            <option value="Efectivo al recibir">Efectivo al recibir</option>
+            <option value="Transferencia (demostración)">Transferencia (demostración)</option>
+        </select>
+
+        <button type="submit" class="boton">
+            CONFIRMAR PEDIDO ☕
+        </button>
+
+        <p class="aviso">
+                    </p>
+
+    </form>
+
+    <div id="mensaje">
+        <h3>¡Pedido confirmado! ☕</h3>
+        <p>Gracias por comprar en Tazmania.</p>
+        <p>Tu pedido ha sido registrado como demostración.</p>
+    </div>
+
+</div>
+
+<script>
+    // Recuperar el total enviado desde el carrito
+  // RECUPERAR EL CARRITO Y EL TOTAL
+
+const parametros = new URLSearchParams(window.location.search);
+const totalURL = parametros.get("total");
+
+let total = Number(totalURL) || 0;
+
+document.getElementById("subtotal").textContent =
+    "$" + total.toFixed(2);
+
+document.getElementById("total").textContent =
+    "$" + total.toFixed(2);
+
+// CONFIRMAR PEDIDO
+
+document.getElementById("formularioPago")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("mensaje").style.display = "block";
+
+    this.style.display = "none";
+
+    // LIMPIAR EL CARRITO DESPUÉS DE CONFIRMAR
+    localStorage.removeItem("carritoTazmania");
+
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+    });
+});
+</script>
+
+</body>
+</html>

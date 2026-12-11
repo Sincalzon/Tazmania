@@ -1,0 +1,951 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAZMANIA | Tés</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F8F3EC;
+    color: #3E2723;
+}
+
+.barra {
+    background-color: #D8C5B5;
+    color: #4E342E;
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background-color: #FFFDF9;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #4E342E;
+}
+
+.logo span {
+    color: #A67C52;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #6D5142;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #B7835A;
+}
+
+.portada {
+    margin: 25px auto;
+    width: 86%;
+    min-height: 480px;
+    background: linear-gradient(120deg, #604638, #96745C);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 55px 25px;
+    color: #FFF8F0;
+}
+
+.etiqueta {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+    color: #E7D2BC;
+}
+
+.portada h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.portada p {
+    max-width: 530px;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.boton {
+    display: inline-block;
+    background-color: #F4E8D9;
+    color: #4E342E;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.boton:hover {
+    background-color: #B7835A;
+    color: white;
+}
+
+.adorno {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.franja {
+    margin: 45px 7%;
+    height: 12px;
+    background: repeating-linear-gradient(
+        90deg,
+        #76543F 0px,
+        #76543F 12px,
+        #E1CDB9 12px,
+        #E1CDB9 24px
+    );
+}
+
+.encabezado-seccion {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.pequeno {
+    color: #A67C52;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.encabezado-seccion h2 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.encabezado-seccion p {
+    color: #8B7768;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: auto;
+}
+
+.coleccion {
+    width: 86%;
+    margin: 25px auto 80px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.producto {
+    background-color: #FFFDF9;
+    border: 1px solid #E6D8CA;
+    padding: 12px 12px 22px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.producto:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px #4d33251f;
+}
+
+.producto img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    background-color: #F0E7DD;
+    margin-bottom: 18px;
+}
+
+.producto h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.descripcion {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #8B7768;
+    min-height: 38px;
+    margin-bottom: 12px;
+}
+
+.precio {
+    color: #8A5B3D;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.producto button {
+    display: block;
+    width: 100%;
+    padding: 12px 8px;
+    background-color: #5D4037;
+    color: white;
+    border: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.producto button:hover {
+    background-color: #A67C52;
+}
+
+.detalles {
+    margin-top: 12px;
+    text-align: left;
+    color: #745F50;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.detalles summary {
+    cursor: pointer;
+    color: #5D4037;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.especial {
+    width: 86%;
+    margin: 0 auto 80px;
+    background-color: #E8D9C9;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+}
+
+.especial img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.especial-texto {
+    padding: 40px;
+}
+
+.especial-texto h2 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.especial-texto p {
+    color: #745F50;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.boton-cafe {
+    display: inline-block;
+    background-color: #5D4037;
+    color: white;
+    text-decoration: none;
+    padding: 14px 23px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+footer {
+    background-color: #3E2723;
+    color: #F8F3EC;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+footer h2 {
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #D8C5B5;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+footer a {
+    color: #F0D9C1;
+    text-decoration: none;
+}
+
+/* BOTON FLOTANTE DEL CARRITO */
+
+.boton-carrito {
+    position: fixed;
+    right: 20px;
+    bottom: 25px;
+    z-index: 1000;
+    background-color: #5D4037;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 22px;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 5px 15px #0003;
+}
+
+.boton-carrito:hover {
+    background-color: #A67C52;
+}
+
+/* VENTANITA LATERAL */
+
+.ventana-carrito {
+    position: fixed;
+    right: 20px;
+    bottom: 85px;
+    width: 320px;
+    max-height: 430px;
+    overflow-y: auto;
+    background-color: #FFFDF9;
+    border: 2px solid #D8C2AD;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #0003;
+    z-index: 999;
+    padding: 20px;
+    display: none;
+}
+
+.ventana-carrito.abierta {
+    display: block;
+}
+
+.ventana-carrito h2 {
+    font-family: Georgia, serif;
+    color: #4E342E;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.producto-carrito {
+    border-bottom: 1px solid #E6D8CA;
+    padding: 12px 0;
+}
+
+.producto-carrito strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.producto-carrito p {
+    font-size: 13px;
+    color: #745F50;
+    margin-bottom: 8px;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.controles button {
+    background-color: #D8C5B5;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #3E2723;
+}
+
+.controles .eliminar {
+    background-color: #8B5145;
+    color: white;
+    margin-left: auto;
+}
+
+.total-carrito {
+    margin-top: 18px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #4E342E;
+}
+
+.finalizar {
+    width: 100%;
+    margin-top: 15px;
+    padding: 13px;
+    background-color: #5D4037;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.finalizar:hover {
+    background-color: #A67C52;
+}
+
+.vaciar {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    background-color: #E8D9C9;
+    color: #4E342E;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+    .coleccion {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .portada {
+        width: 92%;
+        min-height: 400px;
+    }
+
+    .coleccion {
+        width: 92%;
+        grid-template-columns: 1fr;
+    }
+
+    .especial {
+        width: 92%;
+        grid-template-columns: 1fr;
+    }
+
+    .especial img {
+        height: 260px;
+    }
+
+    .especial-texto {
+        padding: 28px;
+    }
+
+    .ventana-carrito {
+        right: 10px;
+        bottom: 80px;
+        width: min(320px, calc(100vw - 20px));
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="barra">
+    TAZMANIA · EL SABOR DE CADA INFUSIÓN
+</div>
+
+<header id="inicio">
+    <div class="logo">TAZ<span>MANIA</span> ☕</div>
+
+    <nav>
+        <a href="C:\Users\Yasir Gallegos\Documents\Principal.HTML">INICIO</a>
+        <a href="C:\Users\Yasir Gallegos\Documents\Tazas.HTML">TAZAS</a>
+        <a href="C:\Users\Yasir Gallegos\Documents\Granos.HTML">GRANOS</a>
+        <a href="C:\Users\Yasir Gallegos\Documents\Cafetersas.HTML">CAFETERAS</a>
+        <a href="C:\Users\Yasir Gallegos\Documents\Bolsas.HTML">BOLSITAS</a>
+    </nav>
+</header>
+
+<section class="portada">
+    <div class="adorno">🍵 ✿</div>
+    <div class="etiqueta">COLECCIÓN DE INFUSIONES</div>
+
+    <h1>Un momento<br>para disfrutar</h1>
+
+    <p>
+        Descubre nuestra variedad de tés e infusiones.
+        Aromas especiales y sabores únicos para
+        acompañar tus momentos favoritos.
+    </p>
+
+    </section>
+
+<div class="franja"></div>
+
+<section id="coleccion">
+    <div class="encabezado-seccion">
+        <div class="pequeno">DESCUBRE NUESTRA VARIEDAD</div>
+        <h2>Nuestra colección de tés</h2>
+        <p>
+            Encuentra tu infusión favorita y disfruta
+            de una pausa llena de aroma y sabor.
+        </p>
+    </div>
+
+    <div class="coleccion" id="productos"></div>
+</section>
+
+<section class="especial" id="nosotros">
+    <div class="especial-texto">
+        <h2>Una pausa llena<br>de sabor.</h2>
+
+        <p>
+            En TAZMANIA creemos que los pequeños momentos
+            merecen disfrutarse. Por eso reunimos una
+            variedad de infusiones para acompañar
+            tus días con aromas y sabores especiales.
+        </p>
+
+        <a href="Principal.HTML" class="boton-cafe">VOLVER</a>
+    </div>
+
+    <img
+        src="https://i.pinimg.com/736x/54/21/96/5421960e5c60607269f389b9e2534aaf.jpg"
+        alt="Té servido en una taza"
+        loading="lazy"
+    >
+</section>
+
+<footer id="contacto">
+    <h2>TAZMANIA</h2>
+    <p>El sabor comienza con cada infusión.</p>
+    <p>Instagram · Facebook · TikTok</p>
+    <p>© 2026 TAZMANIA · Todos los derechos reservados</p>
+</footer>
+
+<!-- BOTON PARA ABRIR EL CARRITO -->
+
+<button class="boton-carrito" onclick="abrirCarrito()">
+    🛒 Mi carrito (<span id="contador">0</span>)
+</button>
+
+<!-- VENTANITA LATERAL -->
+
+<div class="ventana-carrito" id="ventanaCarrito">
+    <h2>🛒 Mi carrito</h2>
+
+    <div id="listaCarrito">
+        Tu carrito está vacío.
+    </div>
+
+    <div class="total-carrito">
+        Total: $<span id="total">0.00</span>
+    </div>
+
+    <button class="finalizar" onclick="finalizarCompra()">
+        FINALIZAR COMPRA
+    </button>
+
+    <button class="vaciar" onclick="vaciarCarrito()">
+        VACIAR CARRITO
+    </button>
+</div>
+
+<script>
+
+/* PRODUCTOS DE TAZMANIA */
+
+const productos = [
+    {
+        nombre: "Té de jengibre",
+        precio: 85,
+        imagen: "https://i.pinimg.com/736x/06/4a/b7/064ab7f2cda96ea6282aaa8a42e45baf.jpg",
+        descripcion: "Una infusión de aroma vegetal y sabor delicado, ideal para disfrutar una pausa tranquila.",
+        variedad: "FRESCO · SUAVE",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Amarillo",
+        estilo: "Dulce"
+    },
+    {
+        nombre: "Té chai",
+        precio: 90,
+        imagen: "https://i.pinimg.com/1200x/20/54/58/20545802c55f2349507a88eb46c81602.jpg",
+        descripcion: "Una variedad de sabor robusto y aroma característico para acompañar tus mañanas o tardes.",
+        variedad: "INTENSO · CLÁSICO",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Rojizo",
+        estilo: "Agrio"
+    },
+    {
+        nombre: "Té de menta",
+        precio: 75,
+        imagen: "https://i.pinimg.com/736x/71/78/28/7178287df820f44c8aa0f29b96d53a6f.jpg",
+        descripcion: "Una infusión de aroma suave y floral, perfecta para acompañar tus momentos de calma.",
+        variedad: "HERBAL · FLORAL",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Verde",
+        estilo: "Agrio"
+    },
+    {
+        nombre: "Té de cúrcuma",
+        precio: 75,
+        imagen: "https://m.media-amazon.com/images/I/71bjgbdaBGL._AC_SL1001_.jpg",
+        descripcion: "Una infusión herbal con notas frescas y un aroma agradable para disfrutar caliente o fría.",
+        variedad: "FRESCA · AROMÁTICA",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Amarillo",
+        estilo: "Dulce"
+    },
+    {
+        nombre: "Té de manzana",
+        precio: 85,
+        imagen: "https://i.pinimg.com/736x/52/4c/65/524c65066c25c82652a0136e61ec4ec9.jpg",
+        descripcion: "Una infusión de aroma vegetal y sabor delicado, ideal para disfrutar una pausa tranquila.",
+        variedad: "FRESCO · SUAVE",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Amarillo",
+        estilo: "Dulce"
+    },
+    {
+        nombre: "Té de jamaica",
+        precio: 90,
+        imagen: "https://i.pinimg.com/736x/6a/cf/90/6acf9033b7aad93a44abc66e2a839fde.jpg",
+        descripcion: "Una variedad de sabor robusto y aroma característico para acompañar tus mañanas o tardes.",
+        variedad: "INTENSO · CLÁSICO",
+        material: "Cerámica",
+        capacidad: "300 gr",
+        color: "Rojo",
+        estilo: "Dulce"
+    },
+    {
+        nombre: "Té de tila",
+        precio: 75,
+        imagen: "https://m.media-amazon.com/images/I/81u23d2lkpL._AC_SX679_.jpg",
+        descripcion: "Una infusión de aroma suave y floral, perfecta para acompañar tus momentos de calma.",
+        variedad: "HERBAL · FLORAL",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Verde",
+        estilo: "Dulce"
+    },
+    {
+        nombre: "Té de toronjil",
+        precio: 75,
+        imagen: "https://i.pinimg.com/736x/af/a1/bc/afa1bca7d142471a065201200ca324b1.jpg",
+        descripcion: "Una infusión herbal con notas frescas y un aroma agradable para disfrutar caliente o fría.",
+        variedad: "FRESCA · AROMÁTICA",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Verde",
+        estilo: "Agrio"
+    },
+    {
+        nombre: "Té verde",
+        precio: 85,
+        imagen: "https://i.pinimg.com/1200x/a0/56/b0/a056b0d8e1c10e2af7edf3ff35115a6b.jpg",
+        descripcion: "Una infusión de aroma vegetal y sabor delicado, ideal para disfrutar una pausa tranquila.",
+        variedad: "FRESCO · SUAVE",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Verde",
+        estilo: "Dulce"
+    },
+    {
+        nombre: "Té negro",
+        precio: 90,
+        imagen: "https://i.pinimg.com/736x/82/1f/08/821f08d692e6081b24109bd55f433e09.jpg",
+        descripcion: "Una variedad de sabor robusto y aroma característico para acompañar tus mañanas o tardes.",
+        variedad: "INTENSO · CLÁSICO",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Negro",
+        estilo: "Agrio"
+    },
+    {
+        nombre: "Manzanilla",
+        precio: 75,
+        imagen: "https://i.pinimg.com/736x/7e/31/44/7e314461894a8cf6b6d8f1420ae7652b.jpg",
+        descripcion: "Una infusión de aroma suave y floral, perfecta para acompañar tus momentos de calma.",
+        variedad: "HERBAL · FLORAL",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Amarillo",
+        estilo: "Dulce"
+    },
+    {
+        nombre: "Hierbabuena",
+        precio: 75,
+        imagen: "https://i.pinimg.com/736x/23/dd/35/23dd35929274009b0e04ec14e9975f4a.jpg",
+        descripcion: "Una infusión herbal con notas frescas y un aroma agradable para disfrutar caliente o fría.",
+        variedad: "FRESCA · AROMÁTICA",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Verde",
+        estilo: "Agrio"
+    },
+    {
+        nombre: "Frutos rojos",
+        precio: 95,
+        imagen: "https://i.pinimg.com/736x/b9/9f/86/b99f86527a5c5d56e8f54c1e00cd5fa9.jpg",
+        descripcion: "Una mezcla frutal con un toque dulce y ligeramente ácido, llena de color y sabor.",
+        variedad: "FRUTAL · DULCE",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Rojo",
+        estilo: "Dulce"
+    },
+    {
+        nombre: "Té de limón",
+        precio: 95,
+        imagen: "https://i.pinimg.com/1200x/51/5d/3e/515d3eff12a5a2fcdf7e3233bccfe3e1.jpg",
+        descripcion: "Una variedad de aroma floral y delicado, ideal para quienes disfrutan sabores sutiles.",
+        variedad: "FLORAL · DELICADO",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Amarillo",
+        estilo: "Dulce"
+    },
+    {
+        nombre: "Té de canela",
+        precio: 105,
+        imagen: "https://i.pinimg.com/1200x/d3/48/fa/d348fa64b53955596f81eabbbc375812.jpg",
+        descripcion: "Una combinación de té y especias con un perfil cálido, ideal para disfrutar lentamente.",
+        variedad: "ESPECIADO · AROMÁTICO",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Café",
+        estilo: "Dulce"
+    },
+    {
+        nombre: "Té floral",
+        precio: 80,
+        imagen: "https://i.pinimg.com/1200x/4d/20/30/4d2030ff879b08fe00c57f10510c3e99.jpg",
+        descripcion: "Una opción aromática para variar tu rutina y disfrutar un momento especial en cualquier hora.",
+        variedad: "NATURAL · SUAVE",
+        material: "Herbal",
+        capacidad: "300 gr",
+        color: "Rosa",
+        estilo: "Dulce"
+    }
+];
+
+/* MOSTRAR LOS PRODUCTOS */
+
+const contenedorProductos = document.getElementById("productos");
+
+productos.forEach((producto, indice) => {
+    contenedorProductos.innerHTML += `
+        <article class="producto">
+
+            <img
+                src="${producto.imagen}"
+                alt="${producto.nombre}"
+                loading="lazy"
+            >
+
+            <h3>${producto.nombre}</h3>
+
+            <p class="descripcion">
+                ${producto.descripcion}
+            </p>
+
+            <div class="precio">
+                $${producto.precio.toFixed(2)}
+            </div>
+
+            <button onclick="agregarCarrito(${indice})">
+                COMPRAR
+            </button>
+
+            <details class="detalles">
+                <summary>DESCRIPCION</summary>
+                <p>Material: ${producto.material}</p>
+                <p>Capacidad: ${producto.capacidad}</p>
+                <p>Color: ${producto.color}</p>
+                <p>Estilo: ${producto.estilo}</p>
+            </details>
+
+        </article>
+    `;
+});
+
+/* CARRITO */
+
+let carrito = JSON.parse(localStorage.getItem("carritoTazmania")) || [];
+
+function guardarCarrito() {
+    localStorage.setItem("carritoTazmania", JSON.stringify(carrito));
+}
+
+function abrirCarrito() {
+    document.getElementById("ventanaCarrito").classList.toggle("abierta");
+}
+
+function agregarCarrito(indice) {
+    const producto = productos[indice];
+
+    const existente = carrito.find(
+        item => item.nombre === producto.nombre
+    );
+
+    if (existente) {
+        existente.cantidad++;
+    } else {
+        carrito.push({
+            nombre: producto.nombre,
+            precio: producto.precio,
+            cantidad: 1
+        });
+    }
+
+    guardarCarrito();
+    actualizarCarrito();
+
+    document.getElementById("ventanaCarrito").classList.add("abierta");
+}
+
+function actualizarCarrito() {
+    const lista = document.getElementById("listaCarrito");
+    const contador = document.getElementById("contador");
+    const totalTexto = document.getElementById("total");
+
+    lista.innerHTML = "";
+
+    let total = 0;
+    let cantidadTotal = 0;
+
+    if (carrito.length === 0) {
+        lista.innerHTML = "Tu carrito está vacío.";
+    }
+
+    carrito.forEach((producto, indice) => {
+        const subtotal = producto.precio * producto.cantidad;
+
+        total += subtotal;
+        cantidadTotal += producto.cantidad;
+
+        lista.innerHTML += `
+            <div class="producto-carrito">
+                <strong>${producto.nombre}</strong>
+
+                <p>
+                    $${producto.precio.toFixed(2)} cada uno
+                </p>
+
+                <div class="controles">
+
+                    <button onclick="cambiarCantidad(${indice}, -1)">
+                        −
+                    </button>
+
+                    <span>${producto.cantidad}</span>
+
+                    <button onclick="cambiarCantidad(${indice}, 1)">
+                        +
+                    </button>
+
+                    <button class="eliminar"
+                        onclick="eliminarProducto(${indice})">
+                        Eliminar
+                    </button>
+
+                </div>
+
+                <p>Subtotal: $${subtotal.toFixed(2)}</p>
+            </div>
+        `;
+    });
+
+    contador.textContent = cantidadTotal;
+    totalTexto.textContent = total.toFixed(2);
+}
+
+function cambiarCantidad(indice, cambio) {
+    carrito[indice].cantidad += cambio;
+
+    if (carrito[indice].cantidad <= 0) {
+        carrito.splice(indice, 1);
+    }
+
+    guardarCarrito();
+    actualizarCarrito();
+}
+
+function eliminarProducto(indice) {
+    carrito.splice(indice, 1);
+
+    guardarCarrito();
+    actualizarCarrito();
+}
+
+function vaciarCarrito() {
+    carrito = [];
+
+    guardarCarrito();
+    actualizarCarrito();
+}
+
+function finalizarCompra() {
+    if (carrito.length === 0) {
+        alert("Primero agrega algún producto a tu carrito.");
+        return;
+    }
+
+    guardarCarrito();
+
+    let total = carrito.reduce((suma, producto) => {
+        return suma + producto.precio * producto.cantidad;
+    }, 0);
+
+    window.location.href = new URL(
+        "Tazmania_pago_demo.html?total=" + total.toFixed(2),
+        window.location.href
+    ).href;
+}
+/* CARGAR CARRITO GUARDADO */
+
+actualizarCarrito();
+
+</script>
+
+</body>
+</html>
+

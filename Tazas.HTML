@@ -1,0 +1,886 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAZMANIA | Tazas decoradas</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F8F3EC;
+    color: #3E2723;
+}
+
+.barra {
+    background-color: #D8C5B5;
+    color: #4E342E;
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background-color: #FFFDF9;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #4E342E;
+}
+
+.logo span {
+    color: #A67C52;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #6D5142;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #B7835A;
+}
+
+.portada {
+    margin: 25px auto;
+    width: 86%;
+    min-height: 480px;
+    background: linear-gradient(120deg, #604638, #96745C);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 55px 25px;
+    color: #FFF8F0;
+}
+
+.etiqueta {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+    color: #E7D2BC;
+}
+
+.portada h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.portada p {
+    max-width: 530px;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.boton {
+    display: inline-block;
+    background-color: #F4E8D9;
+    color: #4E342E;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.boton:hover {
+    background-color: #B7835A;
+    color: white;
+}
+
+.adorno {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.franja {
+    margin: 45px 7%;
+    height: 12px;
+    background: repeating-linear-gradient(
+        90deg,
+        #76543F 0px,
+        #76543F 12px,
+        #E1CDB9 12px,
+        #E1CDB9 24px
+    );
+}
+
+.encabezado-seccion {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.pequeno {
+    color: #A67C52;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.encabezado-seccion h2 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.encabezado-seccion p {
+    color: #8B7768;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: auto;
+}
+
+.coleccion {
+    width: 86%;
+    margin: 25px auto 80px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.producto {
+    background-color: #FFFDF9;
+    border: 1px solid #E6D8CA;
+    padding: 12px 12px 22px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.producto:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px #4d33251f;
+}
+
+.producto img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    background-color: #F0E7DD;
+    margin-bottom: 18px;
+}
+
+.producto h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.descripcion {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #8B7768;
+    min-height: 38px;
+    margin-bottom: 12px;
+}
+
+.precio {
+    color: #8A5B3D;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.producto button {
+    display: block;
+    width: 100%;
+    padding: 12px 8px;
+    background-color: #5D4037;
+    color: white;
+    border: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.producto button:hover {
+    background-color: #A67C52;
+}
+
+.detalles {
+    margin-top: 12px;
+    text-align: left;
+    color: #745F50;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.detalles summary {
+    cursor: pointer;
+    color: #5D4037;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.especial {
+    width: 86%;
+    margin: 0 auto 80px;
+    background-color: #E8D9C9;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+}
+
+.especial img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.especial-texto {
+    padding: 40px;
+}
+
+.especial-texto h2 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.especial-texto p {
+    color: #745F50;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.boton-cafe {
+    display: inline-block;
+    background-color: #5D4037;
+    color: white;
+    text-decoration: none;
+    padding: 14px 23px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+footer {
+    background-color: #3E2723;
+    color: #F8F3EC;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+footer h2 {
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #D8C5B5;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+footer a {
+    color: #F0D9C1;
+    text-decoration: none;
+}
+
+/* BOTON FLOTANTE DEL CARRITO */
+
+.boton-carrito {
+    position: fixed;
+    right: 20px;
+    bottom: 25px;
+    z-index: 1000;
+    background-color: #5D4037;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 22px;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 5px 15px #0003;
+}
+
+.boton-carrito:hover {
+    background-color: #A67C52;
+}
+
+/* VENTANITA LATERAL */
+
+.ventana-carrito {
+    position: fixed;
+    right: 20px;
+    bottom: 85px;
+    width: 320px;
+    max-height: 430px;
+    overflow-y: auto;
+    background-color: #FFFDF9;
+    border: 2px solid #D8C2AD;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #0003;
+    z-index: 999;
+    padding: 20px;
+    display: none;
+}
+
+.ventana-carrito.abierta {
+    display: block;
+}
+
+.ventana-carrito h2 {
+    font-family: Georgia, serif;
+    color: #4E342E;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.producto-carrito {
+    border-bottom: 1px solid #E6D8CA;
+    padding: 12px 0;
+}
+
+.producto-carrito strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.producto-carrito p {
+    font-size: 13px;
+    color: #745F50;
+    margin-bottom: 8px;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.controles button {
+    background-color: #D8C5B5;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #3E2723;
+}
+
+.controles .eliminar {
+    background-color: #8B5145;
+    color: white;
+    margin-left: auto;
+}
+
+.total-carrito {
+    margin-top: 18px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #4E342E;
+}
+
+.finalizar {
+    width: 100%;
+    margin-top: 15px;
+    padding: 13px;
+    background-color: #5D4037;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.finalizar:hover {
+    background-color: #A67C52;
+}
+
+.vaciar {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    background-color: #E8D9C9;
+    color: #4E342E;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+    .coleccion {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .portada {
+        width: 92%;
+        min-height: 400px;
+    }
+
+    .coleccion {
+        width: 92%;
+        grid-template-columns: 1fr;
+    }
+
+    .especial {
+        width: 92%;
+        grid-template-columns: 1fr;
+    }
+
+    .especial img {
+        height: 260px;
+    }
+
+    .especial-texto {
+        padding: 28px;
+    }
+
+    .ventana-carrito {
+        right: 10px;
+        bottom: 80px;
+        width: min(320px, calc(100vw - 20px));
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="barra">
+    TAZMANIA · DETALLES QUE HACEN ESPECIAL CADA TAZA
+</div>
+
+<header id="inicio">
+    <div class="logo">TAZ<span>MANIA</span> ☕</div>
+
+    <nav>
+        <a href="Principal.HTML">INICIO</a>
+        <a href="Granos.HTML">GRANOS</a>
+        <a href="C:\Users\Yasir Gallegos\Documents\Cafetersas.HTML">CAFETERAS</a>
+        <a href="Bolsas.HTML">BOLSITAS</a>
+        <a href="Tes_Tazmania.html">TES</a>
+    </nav>
+</header>
+
+<section class="portada">
+    <div class="adorno">☕ ✿</div>
+    <div class="etiqueta">COLECCIÓN ARTESANAL</div>
+
+    <h1>Tazas con<br>personalidad</h1>
+
+    <p>
+        Pequeños detalles, grandes momentos.
+        Descubre tazas decoradas con diseños únicos,
+        hechas para acompañar tu café favorito.
+    </p>
+
+    
+</section>
+
+<div class="franja"></div>
+
+<section id="coleccion">
+    <div class="encabezado-seccion">
+        <div class="pequeno">ENCUENTRA TU FAVORITA</div>
+        <h2>Nuestra colección</h2>
+        <p>
+            Diseños delicados y originales para darle
+            un toque especial a cada momento de café.
+        </p>
+    </div>
+
+    <div class="coleccion" id="productos"></div>
+</section>
+
+<section class="especial" id="nosotros">
+    <div class="especial-texto">
+        <h2>Un pequeño detalle,<br>un gran momento.</h2>
+
+        <p>
+            En TAZMANIA creemos que una taza puede
+            hacer especial cualquier momento.
+            Por eso buscamos diseños que combinen
+            creatividad, calidez y personalidad.
+        </p>
+
+        <a href="Principal.HTML" class="boton-cafe">VOLVER</a>
+    </div>
+
+    <img
+        src="https://m.media-amazon.com/images/I/61Pd8lhxmXS.jpg"
+        alt="Ambiente acogedor de cafetería"
+        loading="lazy"
+    >
+</section>
+
+<footer id="contacto">
+    <h2>TAZMANIA</h2>
+    <p>Tazas decoradas para momentos especiales.</p>
+    <p>¿Te gustó algún diseño? ¡Contáctanos!</p>
+    <p>
+        Correo:
+        <a href="mailto:contacto@tazmania.com">
+            contacto@tazmania.com
+        </a>
+    </p>
+    <p>© 2026 TAZMANIA · Tazas con personalidad</p>
+</footer>
+
+<!-- BOTON PARA ABRIR EL CARRITO -->
+
+<button class="boton-carrito" onclick="abrirCarrito()">
+    🛒 Mi carrito (<span id="contador">0</span>)
+</button>
+
+<!-- VENTANITA LATERAL -->
+
+<div class="ventana-carrito" id="ventanaCarrito">
+    <h2>🛒 Mi carrito</h2>
+
+    <div id="listaCarrito">
+        Tu carrito está vacío.
+    </div>
+
+    <div class="total-carrito">
+        Total: $<span id="total">0.00</span>
+    </div>
+
+    <button class="finalizar" onclick="finalizarCompra()">
+        FINALIZAR COMPRA
+    </button>
+
+    <button class="vaciar" onclick="vaciarCarrito()">
+        VACIAR CARRITO
+    </button>
+</div>
+
+<script>
+
+/* PRODUCTOS DE TAZMANIA */
+
+const productos = [
+    {
+        nombre: "KOALA",
+        precio: 149,
+        imagen: "https://i5-mx.walmartimages.com/asr/08f98388-d800-4ab2-afe1-d59c4b2e94d2.e20fe168a3e80dbcc3fda4f378626149.jpeg",
+        descripcion: "Un diseño floral delicado y elegante.",
+        color: "Azulado"
+    },
+    {
+        nombre: "GATO",
+        precio: 129,
+        imagen: "https://http2.mlstatic.com/D_NQ_NP_777834-MLM108766786572_032026-O.webp",
+        descripcion: "Simplicidad y belleza en cada detalle.",
+        color: "Blanco con naranja"
+    },
+    {
+        nombre: "PINGUINO",
+        precio: 159,
+        imagen: "https://m.media-amazon.com/images/I/51AyGqUnQ3L._AC_UF894,1000_QL80_.jpg",
+        descripcion: "El regalo ideal para los cafeteros.",
+        color: "Blanco con negro"
+    },
+    {
+        nombre: "VACA",
+        precio: 139,
+        imagen: "https://i.pinimg.com/736x/e2/4f/eb/e24feb37810b267215b07284c0444fdb.jpg",
+        descripcion: "Tonos cálidos para tus tardes favoritas.",
+        color: "Blanco con negro"
+    },
+    {
+        nombre: "PERRO PUG",
+        precio: 149,
+        imagen: "https://i.pinimg.com/1200x/b1/01/a4/b101a4a2185b963fe690bc7c9209b090.jpg",
+        descripcion: "Un diseño floral delicado y elegante.",
+        color: "Crema y café"
+    },
+    {
+        nombre: "CERDO",
+        precio: 129,
+        imagen: "https://i.pinimg.com/1200x/e0/ee/b9/e0eeb9cbc87a7e503bc35de20c5707e9.jpg",
+        descripcion: "Simplicidad y belleza en cada detalle.",
+        color: "Rosa"
+    },
+    {
+        nombre: "TORTUGA",
+        precio: 159,
+        imagen: "https://i.pinimg.com/1200x/3c/6c/10/3c6c10497881c8c140ca417993d3e160.jpg",
+        descripcion: "El regalo ideal para los cafeteros.",
+        color: "Verde"
+    },
+    {
+        nombre: "PERRO",
+        precio: 139,
+        imagen: "https://i.pinimg.com/1200x/82/4e/16/824e16c854a5c997ab57c09304c8e044.jpg",
+        descripcion: "Tonos cálidos para tus tardes favoritas.",
+        color: "Amarillo y blanco"
+    },
+    {
+        nombre: "CONEJO",
+        precio: 149,
+        imagen: "https://i.pinimg.com/736x/c1/20/93/c12093abb439d7cbb671c8b25e98b2d2.jpg",
+        descripcion: "Un diseño floral delicado y elegante.",
+        color: "Blanco y rosa"
+    },
+    {
+        nombre: "LEON",
+        precio: 129,
+        imagen: "https://i.pinimg.com/1200x/8e/d0/32/8ed032c7a50ecc0cdcb56bf44b523300.jpg",
+        descripcion: "Simplicidad y belleza en cada detalle.",
+        color: "Amarillo y negro"
+    },
+    {
+        nombre: "ARDILLA",
+        precio: 159,
+        imagen: "https://i.pinimg.com/736x/ac/7f/bd/ac7fbd0b55c37e1143e24385beec9b4e.jpg",
+        descripcion: "El regalo ideal para los cafeteros.",
+        color: "Crema y café"
+    },
+    {
+        nombre: "TIGRE",
+        precio: 139,
+        imagen: "https://i.pinimg.com/736x/4e/be/5c/4ebe5cf73ce4b7f877a170ee981b1ecb.jpg",
+        descripcion: "Tonos cálidos para tus tardes favoritas.",
+        color: "Naranja y negro"
+    },
+    {
+        nombre: "OSO",
+        precio: 169,
+        imagen: "https://i.pinimg.com/736x/07/ba/03/07ba03787a35aee076d012b0044495bd.jpg",
+        descripcion: "Inspirada en los colores de la naturaleza.",
+        color: "Crema y café"
+    },
+    {
+        nombre: "PATITO",
+        precio: 145,
+        imagen: "https://img1.yeggi.com/images-3d-model/65b/7758114_taza-patito-con-cuchillo-3d-print-model-to-download-",
+        descripcion: "Un estilo clásico en tonos cafés.",
+        color: "Naranja y amarillo"
+    },
+    {
+        nombre: "RANA",
+        precio: 135,
+        imagen: "https://m.media-amazon.com/images/I/51gy2Jhl1CL.jpg",
+        descripcion: "La compañera perfecta para comenzar el día.",
+        color: "Verde"
+    },
+    {
+        nombre: "OVEJA",
+        precio: 179,
+        imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsJs3X5EIM-8VfPnriXmPqR227SvmjhZjf2YAzfqY1Vu73cXr2wdft0lmt&s=10",
+        descripcion: "Un detalle diferente para regalar.",
+        color: "Crema y negro"
+    }
+];
+
+/* MOSTRAR LOS PRODUCTOS */
+
+const contenedorProductos = document.getElementById("productos");
+
+productos.forEach((producto, indice) => {
+    contenedorProductos.innerHTML += `
+        <article class="producto">
+            <img src="${producto.imagen}" alt="${producto.nombre}" loading="lazy">
+
+            <h3>${producto.nombre}</h3>
+
+            <p class="descripcion">${producto.descripcion}</p>
+
+            <div class="precio">$${producto.precio.toFixed(2)}</div>
+
+            <button onclick="agregarCarrito(${indice})">
+                COMPRAR
+            </button>
+
+            <details class="detalles">
+                <summary>DESCRIPCION</summary>
+                <p>Material: Cerámica</p>
+                <p>Capacidad: 300 ml</p>
+                <p>Color: ${producto.color}</p>
+                <p>Estilo: Decorativo</p>
+            </details>
+        </article>
+    `;
+});
+
+/* CARRITO */
+
+let carrito = JSON.parse(localStorage.getItem("carritoTazmania")) || [];
+
+function guardarCarrito() {
+    localStorage.setItem("carritoTazmania", JSON.stringify(carrito));
+}
+
+function abrirCarrito() {
+    document.getElementById("ventanaCarrito").classList.toggle("abierta");
+}
+
+function agregarCarrito(indice) {
+    const producto = productos[indice];
+
+    const existente = carrito.find(
+        item => item.nombre === producto.nombre
+    );
+
+    if (existente) {
+        existente.cantidad++;
+    } else {
+        carrito.push({
+            nombre: producto.nombre,
+            precio: producto.precio,
+            cantidad: 1
+        });
+    }
+
+    guardarCarrito();
+    actualizarCarrito();
+
+    document.getElementById("ventanaCarrito").classList.add("abierta");
+}
+
+function actualizarCarrito() {
+    const lista = document.getElementById("listaCarrito");
+    const contador = document.getElementById("contador");
+    const totalTexto = document.getElementById("total");
+
+    lista.innerHTML = "";
+
+    let total = 0;
+    let cantidadTotal = 0;
+
+    if (carrito.length === 0) {
+        lista.innerHTML = "Tu carrito está vacío.";
+    }
+
+    carrito.forEach((producto, indice) => {
+        const subtotal = producto.precio * producto.cantidad;
+
+        total += subtotal;
+        cantidadTotal += producto.cantidad;
+
+        lista.innerHTML += `
+            <div class="producto-carrito">
+                <strong>${producto.nombre}</strong>
+
+                <p>
+                    $${producto.precio.toFixed(2)} cada uno
+                </p>
+
+                <div class="controles">
+                    <button onclick="cambiarCantidad(${indice}, -1)">−</button>
+
+                    <span>${producto.cantidad}</span>
+
+                    <button onclick="cambiarCantidad(${indice}, 1)">+</button>
+
+                    <button class="eliminar"
+                        onclick="eliminarProducto(${indice})">
+                        Eliminar
+                    </button>
+                </div>
+
+                <p>Subtotal: $${subtotal.toFixed(2)}</p>
+            </div>
+        `;
+    });
+
+    contador.textContent = cantidadTotal;
+    totalTexto.textContent = total.toFixed(2);
+}
+
+function cambiarCantidad(indice, cambio) {
+    carrito[indice].cantidad += cambio;
+
+    if (carrito[indice].cantidad <= 0) {
+        carrito.splice(indice, 1);
+    }
+
+    guardarCarrito();
+    actualizarCarrito();
+}
+
+function eliminarProducto(indice) {
+    carrito.splice(indice, 1);
+
+    guardarCarrito();
+    actualizarCarrito();
+}
+
+function vaciarCarrito() {
+    carrito = [];
+
+    guardarCarrito();
+    actualizarCarrito();
+}
+
+
+/* FINALIZAR COMPRA */
+
+function finalizarCompra() {
+    if (carrito.length === 0) {
+        alert("Primero agrega algún producto a tu carrito.");
+        return;
+    }
+
+    guardarCarrito();
+
+    let total = carrito.reduce((suma, producto) => {
+        return suma + producto.precio * producto.cantidad;
+    }, 0);
+
+    window.location.href = new URL(
+        "Tazmania_pago_demo.html?total=" + total.toFixed(2),
+        window.location.href
+    ).href;
+}
+/* CARGAR CARRITO GUARDADO */
+
+actualizarCarrito();
+
+/* CARGAR CARRITO GUARDADO */
+
+actualizarCarrito();
+
+</script>
+
+</body>
+</html>
+

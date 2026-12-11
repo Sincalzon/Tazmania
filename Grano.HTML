@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - TAZMANIA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(
+                135deg,
+                #3e2723,
+                #795548,
+                #d7ccc8
+            );
+        }
+
+        .login {
+            width: 350px;
+            padding: 35px;
+            background-color: #fff8f0;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .taza {
+            font-size: 65px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #4e342e;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #8d6e63;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #bcaaa4;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #795548;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background-color: #5d4037;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #8d6e63;
+        }
+
+        .registro {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #8d6e63;
+        }
+
+        .registro a {
+            color: #5d4037;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .registro a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login">
+
+        <div class="taza">☕</div>
+
+        <h1>Bienvenido a TAZMANIA</h1>
+
+        <p>Un café y un buen comienzo</p>
+
+        <form action="Principal.HTML" method="get">
+
+            <input
+                type="text"
+                name="usuario"
+                placeholder="Nombre de usuario"
+                required
+            >
+
+            <input
+                type="password"
+                name="contrasena"
+                placeholder="Contraseña"
+                required
+            >
+
+            <button type="submit">
+                Iniciar sesión
+            </button>
+
+        </form>
+
+        <div class="registro">
+            ¿No tienes cuenta?
+            <a href="Login.html">Regístrate</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

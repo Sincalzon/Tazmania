@@ -1,0 +1,1050 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAZMANIA | Bolsitas</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F8F3EC;
+            color: #3E2723;
+        }
+
+        .barra {
+            background-color: #D8C5B5;
+            text-align: center;
+            padding: 12px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        header {
+            background-color: #FFFDF9;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: Arial, sans-serif;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #A67C52;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #6D5142;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #B7835A;
+        }
+
+        .portada {
+            width: 86%;
+            min-height: 480px;
+            margin: 25px auto;
+            padding: 40px;
+            background: linear-gradient(120deg, #604638, #96745C);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #FFF8F0;
+            border-radius: 5px;
+        }
+
+        .portada .subtitulo {
+            color: #E5C6A7;
+            letter-spacing: 4px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .portada h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 6vw, 65px);
+            margin-bottom: 20px;
+        }
+
+        .portada p {
+            max-width: 570px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+            color: #F4E7DA;
+        }
+
+        .boton {
+            display: inline-block;
+            background-color: #E4C8AB;
+            color: #4E342E;
+            padding: 15px 28px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background-color: #A67C52;
+            color: white;
+        }
+
+        .franja {
+            margin: 45px 7%;
+            height: 12px;
+            background: repeating-linear-gradient(
+                90deg,
+                #76543F 0px,
+                #76543F 12px,
+                #E1CDB9 12px,
+                #E1CDB9 24px
+            );
+        }
+
+        .encabezado-seccion {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .encabezado-seccion .pequeno {
+            color: #A67C52;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        .encabezado-seccion h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 4vw, 42px);
+            margin-bottom: 15px;
+            color: #4E342E;
+        }
+
+        .encabezado-seccion p {
+            color: #8B7768;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        /* PRODUCTOS */
+
+        .coleccion {
+            width: 86%;
+            margin: 25px auto 80px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .producto {
+            background-color: #FFFDF9;
+            border: 1px solid #E6D8CA;
+            padding: 12px 12px 22px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .producto:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 22px rgba(77, 51, 37, 0.12);
+        }
+
+        .producto img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background-color: #F0E7DD;
+            margin-bottom: 18px;
+        }
+
+        .producto h3 {
+            font-family: Georgia, serif;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .producto .descripcion {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #8B7768;
+            min-height: 38px;
+            margin-bottom: 12px;
+        }
+
+        .precio {
+            color: #8A5B3D;
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .btn-comprar {
+            display: block;
+            width: 100%;
+            padding: 12px 8px;
+            background-color: #5D4037;
+            color: white;
+            border: none;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background-color: #A67C52;
+        }
+
+        /* DESCRIPCIONES */
+
+        .detalles {
+            margin-top: 12px;
+            text-align: left;
+            background-color: #F8F3EC;
+            border: 1px solid #E6D8CA;
+            padding: 10px;
+        }
+
+        .detalles summary {
+            color: #5D4037;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .detalles p {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #8B7768;
+            margin-top: 10px;
+        }
+
+        /* PRESENTACION */
+
+        .especial {
+            width: 86%;
+            margin: 0 auto 80px;
+            background-color: #E8D9C9;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
+
+        .especial img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .especial-texto {
+            padding: 40px;
+        }
+
+        .especial-texto h2 {
+            font-family: Georgia, serif;
+            font-size: 35px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .especial-texto p {
+            color: #745F50;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .boton-cafe {
+            display: inline-block;
+            background-color: #5D4037;
+            color: white;
+            text-decoration: none;
+            padding: 14px 23px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .boton-cafe:hover {
+            background-color: #A67C52;
+        }
+
+        footer {
+            background-color: #3E2723;
+            color: #F8F3EC;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        footer h2 {
+            font-size: 30px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #D8C5B5;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #F0D9C1;
+            text-decoration: none;
+        }
+
+        .copyright {
+            margin-top: 25px;
+            font-size: 12px;
+        }
+
+        /* CARRITO */
+
+        .boton-carrito {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 1000;
+            border: none;
+            border-radius: 30px;
+            padding: 15px 20px;
+            background-color: #4E342E;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 18px #3E272355;
+        }
+
+        .boton-carrito:hover {
+            background-color: #A67C52;
+        }
+
+        .ventana-carrito {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            right: 22px;
+            bottom: 82px;
+            width: min(360px, calc(100vw - 30px));
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 22px;
+            background-color: #FFFDF9;
+            color: #4E342E;
+            border: 1px solid #D8C5B5;
+            border-radius: 12px;
+            box-shadow: 0 8px 28px #3E272344;
+        }
+
+        .ventana-carrito.abierto {
+            display: block;
+        }
+
+        .carrito-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .carrito-cabecera h2 {
+            font-family: Georgia, serif;
+            font-size: 23px;
+        }
+
+        .cerrar-carrito {
+            border: none;
+            background: transparent;
+            color: #4E342E;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .carrito-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #E6D8CA;
+        }
+
+        .carrito-item strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .carrito-item small {
+            color: #8B7768;
+        }
+
+        .cantidad-controles {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 7px;
+        }
+
+        .cantidad-controles button,
+        .quitar-item {
+            border: none;
+            background-color: #E8D9C9;
+            color: #4E342E;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+
+        .quitar-item {
+            background: transparent;
+            color: #8A5B3D;
+            font-size: 11px;
+        }
+
+        .carrito-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 17px;
+            padding: 17px 0;
+        }
+
+        .acciones-carrito {
+            display: grid;
+            gap: 9px;
+        }
+
+        .acciones-carrito button {
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .finalizar-carrito {
+            background-color: #5D4037;
+            color: white;
+        }
+
+        .vaciar-carrito {
+            background-color: #E8D9C9;
+            color: #4E342E;
+        }
+
+        .carrito-vacio {
+            color: #8B7768;
+            text-align: center;
+            padding: 18px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1000px) {
+            .coleccion {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .producto img {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .portada {
+                width: 92%;
+                min-height: 400px;
+                padding: 40px 20px;
+            }
+
+            .coleccion {
+                width: 92%;
+                grid-template-columns: 1fr;
+            }
+
+            .producto img {
+                height: 280px;
+            }
+
+            .especial {
+                width: 92%;
+                grid-template-columns: 1fr;
+            }
+
+            .especial img {
+                height: 260px;
+            }
+
+            .especial-texto {
+                padding: 28px;
+            }
+
+            .franja {
+                margin: 35px 4%;
+            }
+
+            .boton-carrito {
+                right: 14px;
+                bottom: 14px;
+            }
+
+            .ventana-carrito {
+                right: 15px;
+                bottom: 75px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="barra">
+        TAZMANIA · DETALLES QUE ACOMPAÑAN TUS MEJORES MOMENTOS
+    </div>
+
+    <header id="inicio">
+        <div class="logo">
+            TAZ<span>MANIA</span> ☕
+        </div>
+
+        <nav>
+            <a href="Principal.HTML">INICIO</a>
+            <a href="Tazas.HTML">TAZAS</a>
+            <a href="Granos.HTML">GRANOS</a>
+            <a href="C:\Users\Yasir Gallegos\Documents\Cafetersas.HTML">CAFETERAS</a>
+            <a href="C:\Users\Yasir Gallegos\Documents\Tes_Tazmania.html">TES</a>
+        </nav>
+    </header>
+
+    <section class="portada">
+        <div class="subtitulo">COLECCIÓN ARTESANAL</div>
+
+        <h1>Bolsitas con<br>personalidad</h1>
+
+        <p>
+            Descubre nuestras bolsitas con temática de café.
+            Diseños especiales para acompañar tus compras
+            y tus mejores momentos.
+        </p>
+
+       
+    </section>
+
+    <div class="franja"></div>
+
+    <section id="coleccion">
+
+        <div class="encabezado-seccion">
+            <div class="pequeno">ENCUENTRA TU FAVORITA</div>
+
+            <h2>Nuestra colección</h2>
+
+            <p>
+                Bolsitas prácticas y originales con diseños
+                especiales para darle un toque diferente
+                a cada momento.
+            </p>
+        </div>
+
+        <div class="coleccion" id="listaProductos"></div>
+
+    </section>
+
+    <section class="especial" id="nosotros">
+
+        <div class="especial-texto">
+            <h2>Un pequeño detalle,<br>un gran momento.</h2>
+
+            <p>
+                En TAZMANIA creemos que los pequeños detalles
+                hacen especial cada momento. Por eso reunimos
+                bolsitas con diseños variados, ideales para
+                acompañarte todos los días.
+            </p>
+
+            <a href="Principal.HTML" class="boton-cafe">VOLVER</a>
+        </div>
+
+        <img
+            src="https://m.media-amazon.com/images/I/81nv0RMl4PL._AC_SY300_SX300_QL70_ML2_.jpg"
+            alt="Ambiente cálido de una cafetería"
+            loading="lazy"
+        >
+
+    </section>
+
+    <footer id="contacto">
+        <h2>TAZMANIA</h2>
+
+        <p>Bolsitas con diseños para tus mejores momentos.</p>
+        <p>Tazas, granos y cafeteras.</p>
+
+        <p>
+            Correo:
+            <a href="mailto:contacto@tazmania.com">
+                contacto@tazmania.com
+            </a>
+        </p>
+
+        <p class="copyright">
+            © 2026 TAZMANIA · Todos los derechos reservados
+        </p>
+    </footer>
+
+    <button class="boton-carrito" type="button" onclick="alternarCarrito()">
+        🛒 Mi carrito (<span id="cantidadCarrito">0</span>)
+    </button>
+
+    <aside class="ventana-carrito" id="panelCarrito">
+
+        <div class="carrito-cabecera">
+            <h2>Mi carrito</h2>
+            <button class="cerrar-carrito" type="button" onclick="alternarCarrito()">×</button>
+        </div>
+
+        <div id="listaCarrito"></div>
+
+        <div class="carrito-total">
+            <span>Total:</span>
+            <span id="totalCarrito">$0.00</span>
+        </div>
+
+        <div class="acciones-carrito">
+            <button class="finalizar-carrito" type="button" onclick="finalizarCompra()">
+                FINALIZAR COMPRA
+            </button>
+
+            <button class="vaciar-carrito" type="button" onclick="vaciarCarrito()">
+                VACIAR CARRITO
+            </button>
+        </div>
+
+    </aside>
+
+    <script>
+        const productos = [
+            {
+                nombre: "BOLSA PAN",
+                imagen: "https://i.pinimg.com/736x/dd/02/a4/dd02a4f3beffa388e73a898a97afc985.jpg",
+                alt: "Bolsita de café Typica",
+                descripcion: "Una bolsita práctica y bonita para guardar y transportar tus productos.",
+                precio: 180,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Crema",
+                estilo: "Lindo"
+            },
+            {
+                nombre: "BOLSA ARTICULOS",
+                imagen: "https://i.pinimg.com/1200x/0e/22/ab/0e22ab3d648d2ab778becca531f6fdfc.jpg",
+                alt: "Bolsa de diseño especial",
+                descripcion: "Un diseño especial para llevar tus artículos favoritos.",
+                precio: 320,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Crema",
+                estilo: "Lindo"
+            },
+            {
+                nombre: "BOLSA INGREDIENTES",
+                imagen: "https://i.pinimg.com/736x/58/78/90/587890e08316317d486d44dda0c32d69.jpg",
+                alt: "Bolsa de ingredientes",
+                descripcion: "Ideal para organizar y transportar tus ingredientes.",
+                precio: 195,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Crema",
+                estilo: "Lindo"
+            },
+            {
+                nombre: "BOLSA VERDURAS",
+                imagen: "https://i.pinimg.com/736x/0c/28/1f/0c281f90c757c5b5eb1994cdf858d630.jpg",
+                alt: "Bolsa de verduras",
+                descripcion: "Una bolsita práctica para tus compras y productos frescos.",
+                precio: 220,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Crema",
+                estilo: "Lindo"
+            },
+            {
+                nombre: "BOLSA CAFE",
+                imagen: "https://i.pinimg.com/1200x/a3/e7/a4/a3e7a4c445f44ae7de1e3bad00f5fe7e.jpg",
+                alt: "Bolsa de café",
+                descripcion: "Un diseño inspirado en el ambiente cálido de las cafeterías.",
+                precio: 180,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Crema",
+                estilo: "Lindo"
+            },
+            {
+                nombre: "BOLSA COFFE HOT",
+                imagen: "https://i.pinimg.com/736x/6d/18/9f/6d189f86472a6063b493cfd986d67432.jpg",
+                alt: "Bolsa Coffe Hot",
+                descripcion: "Una bolsita con estilo cafetero para acompañarte a todos lados.",
+                precio: 320,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Crema",
+                estilo: "Lindo"
+            },
+            {
+                nombre: "BOLSA WITHE",
+                imagen: "https://i.pinimg.com/736x/1f/7f/cc/1f7fccecc055eede5ea8de9c1186f0e6.jpg",
+                alt: "Bolsa Withe",
+                descripcion: "Un diseño claro y sencillo para combinar con cualquier ocasión.",
+                precio: 195,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Blanco",
+                estilo: "Sencillo"
+            },
+            {
+                nombre: "BOLSA MEOW",
+                imagen: "https://i.pinimg.com/1200x/bb/46/2c/bb462cc7681653c2f553b7dcf216ba1e.jpg",
+                alt: "Bolsa Meow",
+                descripcion: "Una bolsita con un diseño divertido y original.",
+                precio: 220,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Variado",
+                estilo: "Divertido"
+            },
+            {
+                nombre: "BOLSA PARA LLEVAR",
+                imagen: "https://i.pinimg.com/1200x/de/4c/4d/de4c4def474ed2826d513fe0a0d8a3e8.jpg",
+                alt: "Bolsa para llevar",
+                descripcion: "Perfecta para llevar tus artículos de manera cómoda.",
+                precio: 180,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Variado",
+                estilo: "Casual"
+            },
+            {
+                nombre: "BOLSAS CAFÉSES",
+                imagen: "https://i.pinimg.com/736x/50/dd/fb/50ddfb871b9fd2594bffd94875ba8fd3.jpg",
+                alt: "Bolsas cafés",
+                descripcion: "Un diseño en tonos cafés inspirado en TAZMANIA.",
+                precio: 320,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Café",
+                estilo: "Clásico"
+            },
+            {
+                nombre: "BOLSA PINK",
+                imagen: "https://cafege.mx/cdn/shop/files/totebagperchero-cafege_360x.jpg?v=1762727184",
+                alt: "Bolsa Pink",
+                descripcion: "Una bolsita con un toque de color para tus días.",
+                precio: 195,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Rosa",
+                estilo: "Colorido"
+            },
+            {
+                nombre: "BOLSA COLORIDA",
+                imagen: "https://i.pinimg.com/736x/23/84/3d/23843d6b6a063dbe8c06edfb2167dd88.jpg",
+                alt: "Bolsa colorida",
+                descripcion: "Un diseño alegre para darle personalidad a tus compras.",
+                precio: 220,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Multicolor",
+                estilo: "Colorido"
+            },
+            {
+                nombre: "BOLSA ABRAZO",
+                imagen: "https://i.pinimg.com/736x/60/40/5b/60405b29b4cf960dda6a868c3dd44652.jpg",
+                alt: "Bolsa Abrazo",
+                descripcion: "Una bolsita especial con un diseño agradable y original.",
+                precio: 170,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Variado",
+                estilo: "Original"
+            },
+            {
+                nombre: "BOLSA CAFETERA",
+                imagen: "https://i.pinimg.com/736x/ed/9e/45/ed9e453c3e5f0e82d47b19fff0602826.jpg",
+                alt: "Bolsa cafetera",
+                descripcion: "Inspirada en los accesorios y momentos de una cafetería.",
+                precio: 250,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Café",
+                estilo: "Cafetero"
+            },
+            {
+                nombre: "BOLSA LISTO",
+                imagen: "https://i.pinimg.com/736x/01/dc/85/01dc85c26e2f7706e95a32bfb0bf789f.jpg",
+                alt: "Bolsa Listo",
+                descripcion: "Una opción práctica para acompañarte en tus actividades.",
+                precio: 160,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Variado",
+                estilo: "Casual"
+            },
+            {
+                nombre: "BOLSA TIME",
+                imagen: "https://i.pinimg.com/1200x/51/bd/93/51bd935cecd5201c3fc9a0a3fbfe1e10.jpg",
+                alt: "Bolsa Time",
+                descripcion: "Un diseño para llevar contigo tus cosas favoritas.",
+                precio: 200,
+                material: "Tela",
+                capacidad: "1 kg",
+                color: "Variado",
+                estilo: "Original"
+            }
+        ];
+
+        /* MOSTRAR PRODUCTOS */
+
+        const listaProductos = document.getElementById("listaProductos");
+
+        listaProductos.innerHTML = productos.map((producto, indice) => `
+            <article class="producto">
+
+                <img
+                    src="${producto.imagen}"
+                    alt="${producto.alt}"
+                    loading="lazy"
+                >
+
+                <h3>${producto.nombre}</h3>
+
+                <p class="descripcion">
+                    ${producto.descripcion}
+                </p>
+
+                <div class="precio">
+                    $${producto.precio.toFixed(2)}
+                </div>
+
+                <button
+                    class="btn-comprar"
+                    type="button"
+                    onclick="agregarAlCarrito(${indice})">
+                    COMPRAR
+                </button>
+
+                <details class="detalles">
+                    <summary>DESCRIPCION</summary>
+
+                    <p><strong>Material:</strong> ${producto.material}</p>
+                    <p><strong>Capacidad:</strong> ${producto.capacidad}</p>
+                    <p><strong>Color:</strong> ${producto.color}</p>
+                    <p><strong>Estilo:</strong> ${producto.estilo}</p>
+                </details>
+
+            </article>
+        `).join("");
+
+        /* FUNCIONES DEL CARRITO */
+
+        const CLAVE_CARRITO = "carritoTazmania";
+
+        let carrito = JSON.parse(
+            localStorage.getItem(CLAVE_CARRITO) || "[]"
+        );
+
+        function guardarCarrito() {
+            localStorage.setItem(
+                CLAVE_CARRITO,
+                JSON.stringify(carrito)
+            );
+
+            actualizarCarrito();
+        }
+
+        function agregarAlCarrito(indice) {
+            const producto = productos[indice];
+
+            const existente = carrito.find(
+                item => item.nombre === producto.nombre
+            );
+
+            if (existente) {
+                existente.cantidad++;
+            } else {
+                carrito.push({
+                    ...producto,
+                    cantidad: 1
+                });
+            }
+
+            guardarCarrito();
+
+            document
+                .getElementById("panelCarrito")
+                .classList.add("abierto");
+        }
+
+        function actualizarCarrito() {
+            const lista = document.getElementById("listaCarrito");
+
+            const unidades = carrito.reduce(
+                (suma, producto) => suma + producto.cantidad,
+                0
+            );
+
+            const total = carrito.reduce(
+                (suma, producto) =>
+                    suma + producto.precio * producto.cantidad,
+                0
+            );
+
+            document.getElementById("cantidadCarrito").textContent =
+                unidades;
+
+            document.getElementById("totalCarrito").textContent =
+                total.toLocaleString("es-MX", {
+                    style: "currency",
+                    currency: "MXN"
+                });
+
+            if (carrito.length === 0) {
+                lista.innerHTML =
+                    '<p class="carrito-vacio">Todavía no agregas productos.</p>';
+                return;
+            }
+
+            lista.innerHTML = carrito.map((producto, indice) => `
+                <div class="carrito-item">
+
+                    <div>
+                        <strong>${producto.nombre}</strong>
+
+                        <small>
+                            ${producto.precio.toLocaleString("es-MX", {
+                                style: "currency",
+                                currency: "MXN"
+                            })}
+                        </small>
+
+                        <div class="cantidad-controles">
+                            <button
+                                type="button"
+                                onclick="cambiarCantidad(${indice}, -1)">
+                                −
+                            </button>
+
+                            <span>${producto.cantidad}</span>
+
+                            <button
+                                type="button"
+                                onclick="cambiarCantidad(${indice}, 1)">
+                                +
+                            </button>
+                        </div>
+                    </div>
+
+                    <button
+                        class="quitar-item"
+                        type="button"
+                        onclick="quitarProducto(${indice})">
+                        Quitar
+                    </button>
+
+                </div>
+            `).join("");
+        }
+
+        function cambiarCantidad(indice, cambio) {
+            carrito[indice].cantidad += cambio;
+
+            if (carrito[indice].cantidad <= 0) {
+                carrito.splice(indice, 1);
+            }
+
+            guardarCarrito();
+        }
+
+        function quitarProducto(indice) {
+            carrito.splice(indice, 1);
+            guardarCarrito();
+        }
+
+        function vaciarCarrito() {
+            carrito = [];
+            guardarCarrito();
+        }
+
+        function alternarCarrito() {
+            document
+                .getElementById("panelCarrito")
+                .classList.toggle("abierto");
+        }
+
+        function finalizarCompra() {
+    if (carrito.length === 0) {
+        alert("Primero agrega algún producto a tu carrito.");
+        return;
+    }
+
+    guardarCarrito();
+
+    let total = carrito.reduce((suma, producto) => {
+        return suma + producto.precio * producto.cantidad;
+    }, 0);
+
+    window.location.href = new URL(
+        "Tazmania_pago_demo.html?total=" + total.toFixed(2),
+        window.location.href
+    ).href;
+}
+
+        actualizarCarrito();
+    </script>
+
+</body>
+</html>

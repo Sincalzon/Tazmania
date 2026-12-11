@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro - TAZMANIA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(
+                135deg,
+                #3e2723,
+                #795548,
+                #d7ccc8
+            );
+        }
+
+        .registro {
+            width: 100%;
+            max-width: 400px;
+            padding: 35px;
+            background-color: #fff8f0;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .taza {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #4e342e;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #8d6e63;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            color: #5d4037;
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #bcaaa4;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #795548;
+            box-shadow: 0 0 5px #bcaaa4;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background-color: #5d4037;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #8d6e63;
+        }
+
+        .volver {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #8d6e63;
+        }
+
+        .volver a {
+            color: #5d4037;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .volver a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="registro">
+
+        <div class="taza">☕</div>
+
+        <h1>Crear cuenta</h1>
+        <p>¡Forma parte de TAZMANIA!</p>
+
+        <form onsubmit="registrar(event)">
+
+            <label for="nombre">Nombre</label>
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Escribe tu nombre"
+                required
+            >
+
+            <label for="correo">Correo electrónico</label>
+            <input
+                type="email"
+                id="correo"
+                placeholder="Correo.com"
+                required
+            >
+
+            <label for="contrasena">Contraseña</label>
+            <input
+                type="password"
+                id="contrasena"
+                placeholder="Crea una contraseña"
+                minlength="8"
+                required
+            >
+
+            <label for="confirmar">Confirmar contraseña</label>
+            <input
+                type="password"
+                id="confirmar"
+                placeholder="Repite tu contraseña"
+                minlength="8"
+                required
+            >
+
+            <button type="submit">Registrarme</button>
+
+        </form>
+
+        <div class="volver">
+            ¿Ya tienes cuenta?
+            <a href="C:\Users\Yasir Gallegos\Documents\Grano.HTML">Inicia sesión</a>
+        </div>
+
+    </div>
+
+    <script>
+        function registrar(event) {
+            event.preventDefault();
+
+            let nombre = document.getElementById("nombre").value;
+            let contrasena = document.getElementById("contrasena").value;
+            let confirmar = document.getElementById("confirmar").value;
+
+            if (contrasena !== confirmar) {
+                alert("Las contraseñas no coinciden.");
+                return;
+            }
+
+            alert("¡Bienvenido a TAZMANIA, " + nombre + "! ☕");
+
+            window.location.href = "Principal.HTML";
+        }
+    </script>
+
+</body>
+</html>
